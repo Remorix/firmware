@@ -1,0 +1,15 @@
+Package: remorix-firmware
+Name: Remorix Firmware Generator
+Version: @VERSION@
+Architecture: @ARCH@
+Maintainer: Torrekie <me@torrekie.dev>
+Section: Administration
+Priority: standard
+Pre-Depends: dpkg (>= 1.21.0)
+Provides: firmware-generator
+Conflicts: firmware-generator
+Description: Manage local iOS firmware and capability packages
+ Review the running device's capabilities before installing packages.
+ .
+ This package provides typically `firmware`, which allowing maintainers to
+ check os versions in their control fields.

@@ -1,0 +1,79 @@
+.TH REMORIX-FIRMWARE 8 "December 2026" "Remorix" "System Administration"
+.SH NAME
+remorix\-firmware \- record system capabilities in the package database
+.SH SYNOPSIS
+.B /usr/libexec/remorix\-firmware
+[\fIOPTION\fR]...
+.br
+.B /var/jb/usr/libexec/remorix\-firmware
+[\fIOPTION\fR]...
+.SH DESCRIPTION
+.B remorix\-firmware
+maintains a set of empty packages which describe the firmware version
+and other capabilities of the running system.
+Package managers such as Cydia commonly invoke it automatically.
+No changes are made to the package database without confirmation.
+.PP
+For manual use, invoke the program by its full pathname.
+The second form applies to a rootless installation.
+By default,
+.B remorix\-firmware
+writes a list of proposed changes and a token to standard output.
+To carry out the changes, repeat the command with
+.B \-\-apply
+and the token so obtained.
+.SH OPTIONS
+.TP 18
+.B \-\-firmware\-only
+Consider only the
+.B firmware
+package.
+.TP
+.B \-\-migrate
+Allow replacement of packages matching a recognized generator's format.
+Obsolete packages may be removed and newer ones downgraded,
+subject to dependency checks.
+Stop the old generator first.
+.TP
+.BI "\-\-root " DIR
+Use
+.I DIR
+as the installation root.
+Give the absolute pathname with symbolic links resolved.
+The default is
+.BR / .
+.TP
+.BI "\-\-admindir " DIR
+Use the existing dpkg database in
+.IR DIR .
+The pathname must be absolute and lie within the selected bootstrap.
+This option requires
+.BR \-\-root .
+.TP
+.BI "\-\-apply " TOKEN
+Make the changes only if
+.I TOKEN
+still matches the proposal.
+This requires permission to administer packages.
+Use this option only outside a dpkg transaction.
+.TP
+.B \-\-help
+Print a usage summary and exit.
+.SH EXIT STATUS
+.TP 5
+.B 0
+Successful completion.
+.TP
+.B 1
+An error occurred or the token was stale.
+.TP
+.B 2
+Discovery was incomplete or some packages require attention.
+.TP
+.B 64
+Incorrect usage.
+.PP
+Changes already made remain in effect even if the command fails.
+.SH SEE ALSO
+.BR dpkg (1),
+.BR dpkg\-query (1)
